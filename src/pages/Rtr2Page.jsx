@@ -25,6 +25,7 @@ import {
   Volume2,
   VolumeX,
   Play,
+  Pause,
   Square,
   TowerControl,
   Info,
@@ -93,6 +94,8 @@ export default function Rtr2Page() {
   // Audio / Speech Synthesis state
   const [currentlySpeaking, setCurrentlySpeaking] = useState(null); // 'pilot', 'atc', 'dialogue', or turn index
   const [isPlayingDialogue, setIsPlayingDialogue] = useState(false);
+  const [isSpeechPaused, setIsSpeechPaused] = useState(false);
+  const dialogueRunRef = useRef(0);
 
   // Voice Command Mode State
   const [voiceCommandsActive, setVoiceCommandsActive] = useState(false);
@@ -142,6 +145,7 @@ export default function Rtr2Page() {
   const speakText = (text, type, onComplete) => {
     if (!window.speechSynthesis || !text) return;
 
+    setIsSpeechPaused(false);
     setCurrentlySpeaking(type);
 
     speakIndianText(text, {
@@ -160,20 +164,37 @@ export default function Rtr2Page() {
   };
 
   const stopSpeaking = () => {
+    dialogueRunRef.current += 1;
     if (window.speechSynthesis) {
       window.speechSynthesis.cancel();
     }
+    setIsSpeechPaused(false);
     setCurrentlySpeaking(null);
     setIsPlayingDialogue(false);
+  };
+
+  const togglePauseSpeaking = () => {
+    if (!window.speechSynthesis) return;
+
+    if (isSpeechPaused) {
+      window.speechSynthesis.resume();
+      setIsSpeechPaused(false);
+    } else {
+      window.speechSynthesis.pause();
+      setIsSpeechPaused(true);
+    }
   };
 
   // Play full example conversation sequentially
   const playEntireConversation = () => {
     if (!activeTopic?.example || activeTopic.example.length === 0) return;
+    const runId = ++dialogueRunRef.current;
     setIsPlayingDialogue(true);
+    setIsSpeechPaused(false);
 
     let idx = 0;
     const playNextTurn = () => {
+      if (dialogueRunRef.current !== runId) return;
       if (idx >= activeTopic.example.length) {
         setIsPlayingDialogue(false);
         setCurrentlySpeaking(null);
@@ -183,7 +204,9 @@ export default function Rtr2Page() {
       setCurrentlySpeaking(`turn-${idx}`);
       idx++;
       speakText(turn.text, turn.speaker, () => {
-        setTimeout(playNextTurn, 500); // 500ms pause between turns
+        if (dialogueRunRef.current === runId) {
+          setTimeout(playNextTurn, 500);
+        }
       });
     };
 
@@ -245,7 +268,10 @@ export default function Rtr2Page() {
     } else if (text.includes('play conversation') || text.includes('play example') || text.includes('dialogue')) {
       setVoiceCommandFeedback('Playing Worked Example Transmission');
       playEntireConversation();
-    } else if (text.includes('stop') || text.includes('silence') || text.includes('pause')) {
+    } else if (text.includes('pause') || text.includes('resume')) {
+      togglePauseSpeaking();
+      setVoiceCommandFeedback(isSpeechPaused ? 'Audio transmission resumed.' : 'Audio transmission paused.');
+    } else if (text.includes('stop') || text.includes('silence')) {
       stopSpeaking();
       setVoiceCommandFeedback('Audio transmission stopped.');
     } else if (text.includes('phonetic') || text.includes('alphabet')) {
@@ -663,6 +689,24 @@ export default function Rtr2Page() {
                           >
                             <Volume2 className={`w-4 h-4 ${currentlySpeaking === 'pilot' ? 'text-cyan-600 animate-bounce' : ''}`} />
                           </button>
+                          {currentlySpeaking === 'pilot' && (
+                            <>
+                              <button
+                                onClick={togglePauseSpeaking}
+                                className="p-2 text-amber-600 hover:bg-amber-50 rounded-xl transition cursor-pointer"
+                                title={isSpeechPaused ? 'Resume pilot voice' : 'Pause pilot voice'}
+                              >
+                                {isSpeechPaused ? <Play className="w-4 h-4" /> : <Pause className="w-4 h-4" />}
+                              </button>
+                              <button
+                                onClick={stopSpeaking}
+                                className="p-2 text-red-600 hover:bg-red-50 rounded-xl transition cursor-pointer"
+                                title="Stop pilot voice"
+                              >
+                                <Square className="w-4 h-4" />
+                              </button>
+                            </>
+                          )}
                           <button
                             onClick={() => handleCopy(activeTopic.pilotTemplate, 'pilot')}
                             className="p-2 text-slate-400 hover:text-blue-700 rounded-xl hover:bg-blue-50 transition cursor-pointer"
@@ -702,6 +746,24 @@ export default function Rtr2Page() {
                           >
                             <Volume2 className={`w-4 h-4 ${currentlySpeaking === 'atc' ? 'text-cyan-600 animate-bounce' : ''}`} />
                           </button>
+                          {currentlySpeaking === 'atc' && (
+                            <>
+                              <button
+                                onClick={togglePauseSpeaking}
+                                className="p-2 text-amber-600 hover:bg-amber-50 rounded-xl transition cursor-pointer"
+                                title={isSpeechPaused ? 'Resume ATC voice' : 'Pause ATC voice'}
+                              >
+                                {isSpeechPaused ? <Play className="w-4 h-4" /> : <Pause className="w-4 h-4" />}
+                              </button>
+                              <button
+                                onClick={stopSpeaking}
+                                className="p-2 text-red-600 hover:bg-red-50 rounded-xl transition cursor-pointer"
+                                title="Stop ATC voice"
+                              >
+                                <Square className="w-4 h-4" />
+                              </button>
+                            </>
+                          )}
                           <button
                             onClick={() => handleCopy(activeTopic.atcTemplate, 'atc')}
                             className="p-2 text-slate-400 hover:text-slate-800 rounded-xl hover:bg-slate-100 transition cursor-pointer"
@@ -804,6 +866,15 @@ export default function Rtr2Page() {
                       </div>
 
                       <div className="flex items-center gap-2">
+                        {isPlayingDialogue && (
+                          <button
+                            onClick={togglePauseSpeaking}
+                            className="inline-flex items-center gap-2 px-4 py-2 bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 rounded-xl text-xs font-bold uppercase tracking-wider shadow-sm transition cursor-pointer"
+                          >
+                            {isSpeechPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
+                            <span>{isSpeechPaused ? 'Resume' : 'Pause'}</span>
+                          </button>
+                        )}
                         <button
                           onClick={isPlayingDialogue ? stopSpeaking : playEntireConversation}
                           className="inline-flex items-center gap-2 px-4 py-2 bg-blue-50 hover:bg-blue-100 text-[#203a8c] border border-blue-200 rounded-xl text-xs font-bold uppercase tracking-wider shadow-sm transition cursor-pointer"

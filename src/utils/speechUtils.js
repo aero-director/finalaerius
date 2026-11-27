@@ -2,6 +2,32 @@
 
 let cachedVoices = [];
 
+export const normalizeAviationSpeech = (text) => {
+  if (!text) return '';
+
+  const digits = {
+    '0': 'zero',
+    '1': 'one',
+    '2': 'two',
+    '3': 'three',
+    '4': 'four',
+    '5': 'five',
+    '6': 'six',
+    '7': 'seven',
+    '8': 'eight',
+    '9': 'niner',
+  };
+
+  return text
+    .replace(/\bFL\s*(\d+)/gi, (_match, level) =>
+      `Flight Level ${level.split('').map(digit => digits[digit]).join(' ')}`
+    )
+    .replace(/\bFL\b/g, 'Flight Level')
+    .replace(/\d+/g, number =>
+      number.split('').map(digit => digits[digit]).join(' ')
+    );
+};
+
 // Helper to check if a voice is Indian English
 export const isIndianVoice = (voice) => {
   if (!voice) return false;
@@ -127,7 +153,9 @@ export const speakIndianText = (text, options = {}) => {
     onError,
   } = options;
 
-  const cleanText = text.replace(/\[.*?\]/g, '').replace(/[—\/]/g, ' ');
+  const cleanText = normalizeAviationSpeech(
+    text.replace(/\[.*?\]/g, '').replace(/[—\/]/g, ' ')
+  );
   const utterance = new SpeechSynthesisUtterance(cleanText);
 
   // Set explicit Indian English language tag

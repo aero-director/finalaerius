@@ -83,6 +83,7 @@ function SimulatorPage() {
 
       recognitionRef.current = recognizer;
     }
+
   }, []);
 
   // Play ATC Voice using Web Speech API with Indian English priority
