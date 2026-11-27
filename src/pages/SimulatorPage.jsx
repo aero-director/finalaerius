@@ -32,6 +32,17 @@ import {
 import { RTR_EXAMS } from '../data/rtrExamsData';
 import { speakIndianText } from '../utils/speechUtils';
 
+const EXAM_PROGRESS_KEY = 'rtr_simulator_progress';
+
+const loadExamProgress = () => {
+  try {
+    return JSON.parse(localStorage.getItem(EXAM_PROGRESS_KEY) || '{}');
+  } catch (error) {
+    console.error('Unable to load saved simulator progress:', error);
+    return {};
+  }
+};
+
 function SimulatorPage() {
   // Navigation & Exam state
   const [selectedExam, setSelectedExam] = useState(null);
@@ -52,9 +63,24 @@ function SimulatorPage() {
 
   // Radio Console Output Log
   const [radioLog, setRadioLog] = useState([]);
+  const [examProgress, setExamProgress] = useState(loadExamProgress);
 
   // Filter / Category selection on main list
   const [examFilter, setExamFilter] = useState('all'); // 'all', 'free', 'important'
+
+  function addRadioLog(sender, message) {
+    const now = new Date();
+    const timeStr = now.toTimeString().split(' ')[0];
+    setRadioLog(prev => [...prev.slice(-14), { sender, message, time: timeStr }]);
+  }
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(EXAM_PROGRESS_KEY, JSON.stringify(examProgress));
+    } catch (error) {
+      console.error('Unable to save simulator progress:', error);
+    }
+  }, [examProgress]);
 
   // Initialize Speech Recognition if supported
   useEffect(() => {
@@ -100,33 +126,41 @@ function SimulatorPage() {
     });
   };
 
-  // Add entry to Radio Console
-  const addRadioLog = (sender, message) => {
-    const now = new Date();
-    const timeStr = now.toTimeString().split(' ')[0];
-    setRadioLog(prev => [...prev.slice(-14), { sender, message, time: timeStr }]);
-  };
-
   // Start an Exam
-  const handleStartExam = (exam) => {
+  const handleStartExam = (exam, resume = false) => {
+    const savedProgress = resume ? examProgress[exam.id] : null;
+    const savedAnswers = savedProgress?.userAnswers || {};
+    const questionIndex = savedProgress?.currentQuestionIndex || 0;
+
     setSelectedExam(exam);
-    setCurrentQuestionIndex(0);
-    setUserAnswers({});
-    setIsAnswerSubmitted(false);
+    setCurrentQuestionIndex(questionIndex);
+    setUserAnswers(savedAnswers);
+    setIsAnswerSubmitted(Boolean(savedAnswers[questionIndex]));
     setExamFinished(false);
     setTranscriptText('');
+
+    if (!resume) {
+      setExamProgress(prev => ({
+        ...prev,
+        [exam.id]: {
+          currentQuestionIndex: 0,
+          userAnswers: {},
+          completed: false
+        }
+      }));
+    }
 
     const initialLogs = [
       { sender: 'AVIONICS', message: `Aircraft initialized: ${exam.callsign} (${exam.registration})`, time: '00:00:01' },
       { sender: 'FLIGHT PLAN', message: `Route: ${exam.route} | Planned Level: ${exam.flightLevel}`, time: '00:00:02' },
-      { sender: 'COMM', message: `Tuned COM1: ${exam.questions[0]?.frequency} MHz (${exam.questions[0]?.freqName})`, time: '00:00:03' }
+      { sender: 'COMM', message: `Tuned COM1: ${exam.questions[questionIndex]?.frequency} MHz (${exam.questions[questionIndex]?.freqName})`, time: '00:00:03' }
     ];
     setRadioLog(initialLogs);
 
-    if (exam.questions[0]?.atcCall) {
+    if (exam.questions[questionIndex]?.atcCall) {
       setTimeout(() => {
-        playAtcVoice(exam.questions[0].atcCall);
-        addRadioLog('ATC', exam.questions[0].atcCall);
+        playAtcVoice(exam.questions[questionIndex].atcCall);
+        addRadioLog('ATC', exam.questions[questionIndex].atcCall);
       }, 600);
     }
   };
@@ -135,14 +169,23 @@ function SimulatorPage() {
   const handleSelectOption = (option) => {
     if (isAnswerSubmitted) return;
 
-    setUserAnswers(prev => ({
-      ...prev,
+    const nextAnswers = {
+      ...userAnswers,
       [currentQuestionIndex]: {
         selectedOption: option,
         isCorrect: option.correct
       }
-    }));
+    };
+    setUserAnswers(nextAnswers);
     setIsAnswerSubmitted(true);
+    setExamProgress(prev => ({
+      ...prev,
+      [selectedExam.id]: {
+        currentQuestionIndex,
+        userAnswers: nextAnswers,
+        completed: false
+      }
+    }));
 
     addRadioLog('CADET READBACK', option.text);
     if (option.correct) {
@@ -187,6 +230,15 @@ function SimulatorPage() {
       const nextIndex = currentQuestionIndex + 1;
       setCurrentQuestionIndex(nextIndex);
       setIsAnswerSubmitted(false);
+      setExamProgress(prev => ({
+        ...prev,
+        [selectedExam.id]: {
+          ...prev[selectedExam.id],
+          currentQuestionIndex: nextIndex,
+          userAnswers,
+          completed: false
+        }
+      }));
 
       const nextQ = selectedExam.questions[nextIndex];
       addRadioLog('COMM', `Frequency active: ${nextQ.frequency} MHz (${nextQ.freqName})`);
@@ -196,6 +248,15 @@ function SimulatorPage() {
       }, 400);
     } else {
       setExamFinished(true);
+      setExamProgress(prev => ({
+        ...prev,
+        [selectedExam.id]: {
+          ...prev[selectedExam.id],
+          currentQuestionIndex,
+          userAnswers,
+          completed: true
+        }
+      }));
       window.speechSynthesis?.cancel();
     }
   };
@@ -203,6 +264,11 @@ function SimulatorPage() {
   // Restart Active Exam
   const handleRestartExam = () => {
     window.speechSynthesis?.cancel();
+    setExamProgress(prev => {
+      const next = { ...prev };
+      delete next[selectedExam.id];
+      return next;
+    });
     handleStartExam(selectedExam);
   };
 
@@ -228,16 +294,16 @@ function SimulatorPage() {
 
   return (
     <div className="min-h-screen bg-slate-50/80 py-8 sm:py-12 px-4 sm:px-6 lg:px-8 font-['Montserrat',sans-serif]">
-      <div className="max-w-7xl mx-auto space-y-8">
+      <div className={`mx-auto space-y-8 ${selectedExam ? 'max-w-7xl' : 'max-w-5xl'}`}>
 
         {/* TOP NAVIGATION & CONTEXT BAR */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-2">
           <Link
             to="/profile"
-            className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#203a8c] hover:text-red-600 transition"
+            className="inline-flex items-center gap-2 text-sm font-medium text-blue-700 hover:text-blue-900 transition"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span>Back to Cadet Operations Deck</span>
+            <span>Back to Dashboard</span>
           </Link>
 
           <div className="flex items-center gap-3">
@@ -389,7 +455,7 @@ function SimulatorPage() {
                   <div className="space-y-4">
                     {selectedExam.questions[currentQuestionIndex]?.options.map((option, idx) => {
                       const letter = String.fromCharCode(65 + idx);
-                      const isChosen = userAnswers[currentQuestionIndex]?.selectedOption === option;
+                      const isChosen = userAnswers[currentQuestionIndex]?.selectedOption?.text === option.text;
 
                       let btnStyle = "bg-slate-50/80 border-slate-200 hover:border-blue-500 hover:bg-blue-50/40 text-slate-800";
                       if (isAnswerSubmitted) {
@@ -648,110 +714,83 @@ function SimulatorPage() {
             {/* Promo Banner: Link to RTR 2 Learn */}
             <Link
               to="/rtr2"
-              className="group flex items-center gap-5 rounded-[2rem] border border-[#203a8c]/20 bg-blue-50/70 p-6 sm:p-7 transition hover:border-[#203a8c]/40 hover:bg-blue-50 shadow-sm"
+              className="group flex items-center gap-4 rounded-2xl border border-indigo-200 bg-indigo-50/70 p-5 sm:p-6 transition hover:border-indigo-300 hover:bg-indigo-50"
             >
-              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-white bg-gradient-to-br from-[#203a8c] to-[#00d4ff] shadow-md">
-                <BookOpen className="h-6 w-6" />
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-white bg-gradient-to-br from-blue-600 to-cyan-400">
+                <BookOpen className="h-5 w-5" />
               </span>
               <div className="min-w-0 flex-1 space-y-1">
-                <p className="text-xs font-bold uppercase tracking-wider text-[#203a8c]">
-                  New to RTR Part 2 Communications?
+                <p className="text-xs font-bold uppercase tracking-wider text-blue-700">
+                  New to RTR Part 2?
                 </p>
-                <h3 className="text-base sm:text-lg font-bold text-slate-900">
-                  Master Radiotelephony Phraseology Library
+                <h3 className="text-lg font-bold text-slate-950">
+                  Learn RT Transmissions first
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-600 font-medium">
-                  Practice standard templates, worked example conversations, and phonetics before taking the full simulator exams.
+                <p className="text-sm text-slate-500">
+                  Phraseology, templates and worked example conversations for every topic on the viva.
                 </p>
               </div>
-              <ArrowRight className="h-5 w-5 shrink-0 text-[#203a8c] transition group-hover:translate-x-1" />
+              <ArrowRight className="h-5 w-5 shrink-0 text-blue-600 transition group-hover:translate-x-1" />
             </Link>
 
             {/* Hero Main Card: RTR Part 2 Practice */}
-            <div className="bg-white rounded-[2.5rem] p-8 sm:p-12 border border-slate-200/80 shadow-sm text-center space-y-8">
-              <div className="mx-auto w-20 h-20 rounded-3xl flex items-center justify-center shadow-lg bg-gradient-to-br from-[#203a8c] to-[#00d4ff]">
-                <Radio className="w-10 h-10 text-white" />
+            <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm text-center space-y-8">
+              <div className="mx-auto w-16 h-16 rounded-full flex items-center justify-center bg-gradient-to-br from-blue-600 to-cyan-400">
+                <Radio className="w-8 h-8 text-white" />
               </div>
 
               <div className="space-y-3 max-w-2xl mx-auto">
-                <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight uppercase">
-                  RTR Part 2 Simulator
+                <h1 className="text-3xl sm:text-4xl font-bold text-slate-950 tracking-tight">
+                  RTR Part 2 Practice
                 </h1>
-                <p className="text-sm text-slate-600 font-medium leading-relaxed">
-                  Practice with actual DGCA RTR exam question sets and live simulated AI Air Traffic Control voice responses synthesized in Indian English.
+                <p className="text-base text-slate-500 leading-relaxed">
+                  Practice with actual DGCA RTR exam questions
                 </p>
               </div>
 
               {/* Two Feature Highlights Cards */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-left pt-2">
-                <div className="p-6 rounded-2xl bg-slate-50/80 border border-slate-200/70 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-wider text-[#203a8c] flex items-center gap-2">
-                    <Sliders className="w-4 h-4 text-blue-600" />
-                    Simulated Flight Rules
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-left pt-2">
+                <div className="p-5 rounded-xl bg-slate-50 space-y-2">
+                  <h3 className="text-base font-bold text-slate-900">
+                    Exam Format
                   </h3>
-                  <ul className="text-xs sm:text-sm text-slate-600 font-medium space-y-2">
-                    <li className="flex items-center gap-2.5">
-                      <span className="w-2 h-2 rounded-full bg-blue-600" />
-                      <span>6 to 17 transmissions per exam route</span>
-                    </li>
-                    <li className="flex items-center gap-2.5">
-                      <span className="w-2 h-2 rounded-full bg-blue-600" />
-                      <span>Passing threshold: 50% minimum</span>
-                    </li>
-                    <li className="flex items-center gap-2.5">
-                      <span className="w-2 h-2 rounded-full bg-blue-600" />
-                      <span>Push-to-talk microphone voice input</span>
-                    </li>
-                    <li className="flex items-center gap-2.5">
-                      <span className="w-2 h-2 rounded-full bg-blue-600" />
-                      <span>AI ATC responds with Indian English voice</span>
-                    </li>
+                  <ul className="text-sm text-slate-500 space-y-1.5">
+                    <li>{RTR_EXAMS[0]?.questions.length || 0} questions per exam</li>
+                    <li>Passing marks: {RTR_EXAMS[0]?.passingScore || 50}%</li>
+                    <li>Push-to-talk voice input</li>
+                    <li>AI ATC responds with voice</li>
                   </ul>
                 </div>
 
-                <div className="p-6 rounded-2xl bg-slate-50/80 border border-slate-200/70 space-y-3">
-                  <h3 className="text-xs font-black uppercase tracking-wider text-[#203a8c] flex items-center gap-2">
-                    <Plane className="w-4 h-4 text-red-600" />
-                    Transmission Scenarios Covered
+                <div className="p-5 rounded-xl bg-slate-50 space-y-2">
+                  <h3 className="text-base font-bold text-slate-900">
+                    Topics Covered
                   </h3>
-                  <ul className="text-xs sm:text-sm text-slate-600 font-medium space-y-2">
-                    <li className="flex items-center gap-2.5">
-                      <span className="w-2 h-2 rounded-full bg-red-600" />
-                      <span>Departure procedures & pushback taxi clearances</span>
-                    </li>
-                    <li className="flex items-center gap-2.5">
-                      <span className="w-2 h-2 rounded-full bg-red-600" />
-                      <span>Enroute communications & level change requests</span>
-                    </li>
-                    <li className="flex items-center gap-2.5">
-                      <span className="w-2 h-2 rounded-full bg-red-600" />
-                      <span>Holding patterns & precision ILS approach</span>
-                    </li>
-                    <li className="flex items-center gap-2.5">
-                      <span className="w-2 h-2 rounded-full bg-red-600" />
-                      <span>Emergency calls (Mayday & Pan-Pan) & diversions</span>
-                    </li>
+                  <ul className="text-sm text-slate-500 space-y-1.5">
+                    <li>Departure procedures</li>
+                    <li>Enroute communications</li>
+                    <li>Arrival and landing</li>
+                    <li>Emergency situations</li>
                   </ul>
                 </div>
               </div>
 
-              {/* Plan & Attempts Tracker Pill */}
-              <div className="inline-flex items-center gap-3 px-5 py-2.5 bg-blue-50 border border-blue-200/80 rounded-full text-xs font-bold text-[#203a8c]">
-                <Sparkles className="w-4 h-4 text-amber-500" />
-                <span>Cadet Pro Flight Deck — Unlimited Practice Flights Enabled</span>
+              <div className="flex items-center gap-3 rounded-xl border border-amber-200 bg-amber-50 px-5 py-4 text-left">
+                <Sparkles className="h-5 w-5 shrink-0 text-amber-600" />
+                <div>
+                  <p className="text-sm font-bold text-slate-900">Practice mode</p>
+                  <p className="text-xs text-slate-600">Your exam progress is saved on this device so you can resume later.</p>
+                </div>
               </div>
             </div>
 
             {/* Select an Exam Section */}
-            <div className="space-y-6">
+            <div className="space-y-4">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div>
-                  <h3 className="text-xl font-black uppercase tracking-tight text-slate-900">
-                    Select a Flight Exam Route ({RTR_EXAMS.length} Available)
+                  <h3 className="text-xl font-bold tracking-tight text-slate-900">
+                    Select an Exam
                   </h3>
-                  <p className="text-xs text-slate-500 font-medium mt-0.5">
-                    Choose your flight route to practice live Air Traffic Control readbacks
-                  </p>
                 </div>
 
                 {/* Filter Pills */}
@@ -791,67 +830,90 @@ function SimulatorPage() {
 
               {/* Exam Cards List */}
               <div className="space-y-4">
-                {displayedExams.map((exam) => (
-                  <div
-                    key={exam.id}
-                    className="bg-white rounded-[1.75rem] p-6 sm:p-7 border border-slate-200/80 shadow-sm hover:shadow-md transition flex flex-col md:flex-row md:items-center md:justify-between gap-6"
-                  >
-                    <div className="min-w-0 flex-1 space-y-2">
-                      <div className="flex flex-wrap items-center gap-2.5">
-                        <h4 className="font-black text-slate-900 text-base sm:text-lg">
-                          {exam.title}
-                        </h4>
+                {displayedExams.map((exam) => {
+                  const progress = examProgress[exam.id];
+                  const isInProgress = progress && !progress.completed;
+                  const questionCount = exam.questions.length;
+                  const questionNumber = Math.min((progress?.currentQuestionIndex ?? 0) + 1, questionCount);
 
-                        {exam.badge === 'Important' && (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider bg-red-100 text-red-700 border border-red-200">
-                            <AlertTriangle className="w-3 h-3 text-red-600" />
-                            Important
-                          </span>
-                        )}
+                  return (
+                    <div
+                      key={exam.id}
+                      className="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col md:flex-row md:items-center md:justify-between gap-5"
+                    >
+                      <div className="min-w-0 flex-1 space-y-2">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <h4 className="font-bold text-slate-950 text-base">
+                            {exam.title}
+                          </h4>
 
-                        {exam.isFree ? (
-                          <span className="inline-flex items-center px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider bg-emerald-100 text-emerald-800 border border-emerald-200">
-                            Free Trial
-                          </span>
-                        ) : (
-                          <span className="inline-flex items-center px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider bg-blue-50 text-[#203a8c] border border-blue-200">
-                            Unlocked
-                          </span>
-                        )}
-                      </div>
-
-                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-slate-500 font-medium">
-                        <span>
-                          Callsign: <span className="font-mono font-bold text-slate-900">{exam.callsign}</span>
-                        </span>
-                        {exam.registration && (
-                          <>
-                            <span className="text-slate-300">•</span>
-                            <span>
-                              Reg: <span className="font-mono font-bold text-slate-900">{exam.registration}</span>
+                          {exam.badge === 'Important' && (
+                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs bg-red-50 text-red-700 border border-red-200">
+                              <AlertTriangle className="w-3 h-3" />
+                              Important
                             </span>
+                          )}
+
+                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs bg-emerald-50 text-emerald-700 border border-emerald-200">
+                            {exam.isFree ? 'Free' : 'Unlocked'}
+                          </span>
+
+                          {isInProgress && (
+                            <span className="inline-flex items-center px-2.5 py-1 rounded-md text-xs bg-blue-50 text-blue-700 border border-blue-200">
+                              In Progress - Q{questionNumber}/{questionCount}
+                            </span>
+                          )}
+                          {progress?.completed && (
+                            <span className="inline-flex items-center px-2.5 py-1 rounded-md text-xs bg-slate-100 text-slate-700 border border-slate-200">
+                              Completed
+                            </span>
+                          )}
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-500">
+                          <span>Callsign: <span className="font-mono text-slate-800">{exam.callsign}</span></span>
+                          <span className="text-slate-300">|</span>
+                          <span>Reg: <span className="font-mono text-slate-800">{exam.registration || '—'}</span></span>
+                          <span className="text-slate-300">|</span>
+                          <span>{questionCount} questions</span>
+                        </div>
+
+                        <div className="text-sm text-slate-500">
+                          {exam.route}
+                        </div>
+                      </div>
+
+                      <div className="flex flex-col sm:flex-row items-stretch gap-2 w-full md:w-auto">
+                        {isInProgress ? (
+                          <>
+                            <button
+                              onClick={() => handleStartExam(exam, true)}
+                              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-white hover:bg-slate-50 text-slate-900 border border-slate-200 rounded-lg text-sm font-semibold shadow-sm transition cursor-pointer"
+                            >
+                              <RotateCcw className="w-4 h-4" />
+                              <span>Resume</span>
+                            </button>
+                            <button
+                              onClick={() => handleStartExam(exam)}
+                              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-700 hover:to-cyan-600 text-white rounded-lg text-sm font-semibold shadow-sm transition cursor-pointer"
+                            >
+                              <Plane className="w-4 h-4" />
+                              <span>Restart</span>
+                            </button>
                           </>
+                        ) : (
+                          <button
+                            onClick={() => handleStartExam(exam)}
+                            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-700 hover:to-cyan-600 text-white rounded-lg text-sm font-semibold shadow-sm transition cursor-pointer"
+                          >
+                            <Play className="w-4 h-4" />
+                            <span>{progress?.completed ? 'Retake Exam' : 'Start Exam'}</span>
+                          </button>
                         )}
-                        <span className="text-slate-300">•</span>
-                        <span>{exam.questionsCount} Transmission Scenarios</span>
-                      </div>
-
-                      <div className="text-xs font-bold text-blue-700 font-mono pt-0.5">
-                        Route: {exam.route}
                       </div>
                     </div>
-
-                    <div className="flex items-center gap-3 w-full md:w-auto">
-                      <button
-                        onClick={() => handleStartExam(exam)}
-                        className="w-full md:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 bg-[#203a8c] hover:bg-blue-900 text-white rounded-xl text-xs font-bold uppercase tracking-wider shadow-sm transition cursor-pointer"
-                      >
-                        <Play className="w-4 h-4" />
-                        <span>Start Flight Exam</span>
-                      </button>
-                    </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
 
