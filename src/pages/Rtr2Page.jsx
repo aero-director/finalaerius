@@ -95,6 +95,7 @@ export default function Rtr2Page() {
   const [currentlySpeaking, setCurrentlySpeaking] = useState(null); // 'pilot', 'atc', 'dialogue', or turn index
   const [isPlayingDialogue, setIsPlayingDialogue] = useState(false);
   const [isSpeechPaused, setIsSpeechPaused] = useState(false);
+  const [isSpeechMuted, setIsSpeechMuted] = useState(false);
   const dialogueRunRef = useRef(0);
 
   // Voice Command Mode State
@@ -145,6 +146,11 @@ export default function Rtr2Page() {
   const speakText = (text, type, onComplete) => {
     if (!window.speechSynthesis || !text) return;
 
+    if (isSpeechMuted) {
+      setCurrentlySpeaking(null);
+      return;
+    }
+
     setIsSpeechPaused(false);
     setCurrentlySpeaking(type);
 
@@ -183,6 +189,17 @@ export default function Rtr2Page() {
       window.speechSynthesis.pause();
       setIsSpeechPaused(true);
     }
+  };
+
+  const toggleMuteSpeaking = () => {
+    if (!isSpeechMuted) {
+      dialogueRunRef.current += 1;
+      window.speechSynthesis?.cancel();
+      setCurrentlySpeaking(null);
+      setIsPlayingDialogue(false);
+      setIsSpeechPaused(false);
+    }
+    setIsSpeechMuted(prev => !prev);
   };
 
   // Play full example conversation sequentially
@@ -644,6 +661,39 @@ export default function Rtr2Page() {
                       <span className="text-xs text-slate-400 font-mono font-bold">
                         Topic #{String(currentTopicIndex + 1).padStart(2, '0')}
                       </span>
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      {(currentlySpeaking || isPlayingDialogue) && (
+                        <>
+                          <button
+                            onClick={togglePauseSpeaking}
+                            className="inline-flex items-center gap-2 px-3.5 py-2 bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 rounded-xl text-[11px] font-bold uppercase tracking-wider transition cursor-pointer"
+                          >
+                            {isSpeechPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
+                            <span>{isSpeechPaused ? 'Resume' : 'Pause'}</span>
+                          </button>
+                          <button
+                            onClick={stopSpeaking}
+                            className="inline-flex items-center gap-2 px-3.5 py-2 bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 rounded-xl text-[11px] font-bold uppercase tracking-wider transition cursor-pointer"
+                          >
+                            <Square className="w-3.5 h-3.5" />
+                            <span>Stop</span>
+                          </button>
+                        </>
+                      )}
+                      <button
+                        onClick={toggleMuteSpeaking}
+                        className={`inline-flex items-center gap-2 px-3.5 py-2 border rounded-xl text-[11px] font-bold uppercase tracking-wider transition cursor-pointer ${
+                          isSpeechMuted
+                            ? 'bg-red-50 hover:bg-red-100 text-red-700 border-red-200'
+                            : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200'
+                        }`}
+                        title={isSpeechMuted ? 'Unmute RTR Learn voice' : 'Mute RTR Learn voice'}
+                      >
+                        {isSpeechMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
+                        <span>{isSpeechMuted ? 'Unmute' : 'Mute'}</span>
+                      </button>
                     </div>
 
                     {activeTopic.reference && (
