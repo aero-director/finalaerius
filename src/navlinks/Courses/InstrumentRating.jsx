@@ -7,6 +7,20 @@ import {
 
 // --- ASSET IMPORT ---
 import irInsideImg from '../../assets/IR-INSIDE-IMG.jpg';
+import SeoHead from '../../components/SeoHead';
+
+const irSchema = {
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "Instrument Rating Training for Pilots",
+  "description": "Instrument Rating (IR) training for pilots covering IFR flight procedures, radio navigation and instrument flying proficiency.",
+  "url": "https://www.aeriuspilotacademy.com/courses/instrument-rating",
+  "provider": {
+    "@type": "EducationalOrganization",
+    "name": "Aerius Pilot Academy",
+    "url": "https://www.aeriuspilotacademy.com/"
+  }
+};
 
 const InstrumentRating = () => {
   const headerRef = useRef(null);
@@ -77,6 +91,13 @@ const InstrumentRating = () => {
 
   return (
     <div className="bg-[#f8f9fa] font-sans text-[#1a2e6e] antialiased">
+      <SeoHead
+        title="Instrument Rating Training for Pilots | Aerius Pilot Academy"
+        description="Advance your flying privileges with Instrument Rating Training for Pilots at Aerius Pilot Academy. Master IFR navigation, cockpit instruments and low-visibility operations."
+        keywords="Instrument Rating Training for Pilots, Instrument Rating Course, IR Training, IFR Pilot Training, Instrument Flight Rules, Aerius Pilot Academy"
+        canonical="https://www.aeriuspilotacademy.com/courses/instrument-rating"
+        schema={irSchema}
+      />
       
       {/* --- PARALLAX HERO SECTION --- */}
       <section ref={headerRef} className="relative h-[60vh] md:h-[70vh] flex items-center overflow-hidden bg-[#1a2e6e]">

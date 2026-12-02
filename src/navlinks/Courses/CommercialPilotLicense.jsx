@@ -7,6 +7,20 @@ import {
 
 // --- ASSET IMPORT ---
 import cplHeaderImg from '../../assets/CPL-IMG.webp';
+import SeoHead from '../../components/SeoHead';
+
+const cplSchema = {
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "Commercial Pilot License (CPL) Course in Delhi",
+  "description": "Commercial Pilot License (CPL) training in Delhi covering DGCA ground classes, multi-engine flying training and Indian CPL licence conversion.",
+  "url": "https://www.aeriuspilotacademy.com/courses/commercial-pilot",
+  "provider": {
+    "@type": "EducationalOrganization",
+    "name": "Aerius Pilot Academy",
+    "url": "https://www.aeriuspilotacademy.com/"
+  }
+};
 
 const CommercialPilotLICENCE = () => {
   const headerRef = useRef(null);
@@ -77,6 +91,13 @@ const CommercialPilotLICENCE = () => {
 
   return (
     <div className="bg-[#f8f9fa] font-sans text-[#1a2e6e] antialiased">
+      <SeoHead
+        title="Commercial Pilot License (CPL) Course in Delhi | Aerius Pilot Academy"
+        description="Enroll in the Commercial Pilot License (CPL) course in Delhi at Aerius Pilot Academy. Structured commercial pilot training, DGCA exam coaching and global flying training."
+        keywords="commercial pilot license in delhi, commercial pilot course, commercial flying license, commercial pilot licence course, commercial pilot training in delhi, CPL training, Aerius Pilot Academy"
+        canonical="https://www.aeriuspilotacademy.com/courses/commercial-pilot"
+        schema={cplSchema}
+      />
       
       {/* --- PARALLAX HERO SECTION --- */}
       <section ref={headerRef} className="relative h-[60vh] md:h-[70vh] flex items-center overflow-hidden bg-[#1a2e6e]">

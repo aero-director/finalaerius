@@ -2,6 +2,7 @@ import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { Globe, ArrowRight, ShieldCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import SeoHead from '../../components/SeoHead';
 
 // --- ASSET IMPORTS ---
 import mainHeroImg from '../../assets/FIC-IMG.webp';
@@ -95,6 +96,12 @@ const FlyingTraining = () => {
 
   return (
     <div className="bg-[#fcfcfc] font-sans text-[#1a2e6e] antialiased overflow-x-hidden">
+      <SeoHead
+        title="Pilot Training Abroad for Indian Students | Aerius Pilot Academy"
+        description="Explore Pilot Training Abroad for Indian Students with Aerius Pilot Academy. Train at partner flight schools in USA, Spain, Australia, New Zealand, Philippines, South Africa and Brazil."
+        keywords="Pilot Training Abroad for Indian Students, International Pilot Training, CPL Training Abroad, Flight Training USA, Flight Training Australia, Aerius Pilot Academy"
+        canonical="https://www.aeriuspilotacademy.com/flying-training-abroad"
+      />
       
       {/* --- HERO SECTION --- */}
       <section ref={headerRef} className="relative h-[75vh] md:h-[85vh] flex items-center overflow-hidden bg-[#1a2e6e]">

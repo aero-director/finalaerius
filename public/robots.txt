@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+Disallow: /admin
+Disallow: /profile
+Disallow: /dashboard
+Disallow: /rtr2
+Disallow: /simulator
+
+Sitemap: https://www.aeriuspilotacademy.com/sitemap.xml

@@ -1,12 +1,28 @@
 import React, { useRef, useState } from 'react';
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
 import { 
-  GraduationCap, BookOpen, Users, ChevronDown, 
-  CheckCircle, Send, Clock, Navigation, Award, ShieldCheck 
+  Users, ChevronDown, CheckCircle, Send, Clock, ShieldCheck 
 } from 'lucide-react';
+import SeoHead from '../../components/SeoHead';
 
-// --- ASSET IMPORT ---
+// --- ASSET IMPORTS ---
 import instructorHeaderImg from '../../assets/FIC-INSIDE.jpg';
+import ficImg1 from '../../assets/FIC-IMG.webp';
+import ficImg2 from '../../assets/gallery4.webp';
+import ficImg3 from '../../assets/new7.jpeg';
+
+const flightInstructorSchema = {
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "Flight Instructor Training Course in Delhi",
+  "description": "Flight instructor training focused on aviation knowledge, instructional techniques and practical flight instruction skills.",
+  "url": "https://www.aeriuspilotacademy.com/flight-instructor/",
+  "provider": {
+    "@type": "EducationalOrganization",
+    "name": "Aerius Pilot Academy",
+    "url": "https://www.aeriuspilotacademy.com/"
+  }
+};
 
 const FlightInstructorCourse = () => {
   const headerRef = useRef(null);
@@ -45,7 +61,6 @@ const FlightInstructorCourse = () => {
     window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
   };
 
-  // Parallax Logic
   const { scrollYProgress } = useScroll({
     target: headerRef,
     offset: ["start start", "end start"]
@@ -60,7 +75,7 @@ const FlightInstructorCourse = () => {
     },
     { 
       q: "What are the prerequisites for enrolling in a Flight Instructor Course?", 
-      a: "You must hold a Commercial Pilot LICENCE (CPL) and typically have a minimum number of flight hours, often around 250 hours." 
+      a: "You must hold a Commercial Pilot Licence (CPL) and typically have a minimum number of flight hours, often around 250 hours." 
     },
     { 
       q: "How long does the Flight Instructor Course take?", 
@@ -72,20 +87,35 @@ const FlightInstructorCourse = () => {
     },
     { 
       q: "Do I need a specific medical certification to enroll?", 
-      a: "Yes, you must have at least a Class II Medical certificate." 
+      a: "Yes, you must hold a valid Class 1 Medical certificate for professional instructor rating issuance." 
     }
   ];
 
   return (
     <div className="bg-[#f8f9fa] font-sans text-[#1a2e6e] antialiased">
-      
+      <SeoHead
+        title="Flight Instructor Training Course in Delhi | Aerius Pilot Academy"
+        description="Explore the Flight Instructor Training Course in Delhi at Aerius Pilot Academy. Develop aviation knowledge, flight instruction skills and practical expertise to guide aspiring pilots."
+        keywords="Flight Instructor Training Course in Delhi, Flight Instructor Course in Delhi, Flight Instructor Training, Flight Instructor Course, Flight Instructor Training in India, Pilot Instructor Course, Aviation Instructor Training"
+        canonical="https://www.aeriuspilotacademy.com/Flight-Instructor-Training-Course-in-Delhi"
+        robots="index, follow"
+        ogTitle="Flight Instructor Training Course in Delhi | Aerius Pilot Academy"
+        ogDescription="Explore the Flight Instructor Training Course in Delhi at Aerius Pilot Academy. Develop aviation knowledge and practical flight instruction skills."
+        ogUrl="https://www.aeriuspilotacademy.com/flight-instructor/"
+        twitterTitle="Flight Instructor Training Course in Delhi | Aerius Pilot Academy"
+        twitterDescription="Explore flight instructor training in Delhi at Aerius Pilot Academy. Develop aviation knowledge and practical flight instruction skills."
+        schema={flightInstructorSchema}
+      />
+
       {/* --- PARALLAX HERO SECTION --- */}
       <section ref={headerRef} className="relative h-[70vh] flex items-center overflow-hidden bg-[#1a2e6e]">
-        <motion.div 
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${instructorHeaderImg})`, y }}
-        >
-          <div className="absolute inset-0 bg-gradient-to-r from-[#1a2e6e] via-[#1a2e6e]/60 to-transparent" />
+        <motion.div className="absolute inset-0" style={{ y }}>
+          <img
+            src={instructorHeaderImg}
+            alt="Flight Instructor Training Course in Delhi at Aerius Pilot Academy"
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#1a2e6e] via-[#1a2e6e]/65 to-transparent" />
         </motion.div>
 
         <div className="max-w-7xl mx-auto px-6 w-full relative z-10">
@@ -94,9 +124,9 @@ const FlightInstructorCourse = () => {
                <div className="h-1 w-12 bg-[#e21d1d]" />
                <span className="text-white text-xs font-black uppercase tracking-[0.4em]">Leadership in Aviation</span>
             </div>
-            <h1 className="text-white text-6xl md:text-8xl font-black uppercase italic leading-[0.85]">
-              Flight Instructor <br />
-              <span className="text-transparent" style={{ WebkitTextStroke: '1px white' }}>Course</span>
+            <h1 className="text-white text-4xl sm:text-6xl md:text-7xl font-black uppercase italic leading-[0.9]">
+              Flight Instructor Training <br />
+              <span className="text-transparent" style={{ WebkitTextStroke: '1px white' }}>Course in Delhi</span>
             </h1>
           </motion.div>
         </div>
@@ -109,24 +139,53 @@ const FlightInstructorCourse = () => {
           {/* LEFT COLUMN: CONTENT */}
           <div className="lg:col-span-8 space-y-16">
             
-            {/* Intro Block */}
+            {/* H2: What Is a Flight Instructor Training Course? */}
             <div className="relative">
-              <h2 className="text-4xl font-black uppercase mb-8 tracking-tighter italic border-b-4 border-[#e21d1d] w-fit pb-2">Flight Instructor Course</h2>
+              <h2 className="text-3xl md:text-4xl font-black uppercase mb-8 tracking-tighter italic border-b-4 border-[#e21d1d] w-fit pb-2">
+                What Is a Flight Instructor Training Course?
+              </h2>
               <p className="text-xl leading-relaxed text-gray-700 font-medium mb-6">
                 Are you ready to kickstart your career as a Flight Instructor? For many aviation enthusiasts, becoming a Flight Instructor is a dream come true, allowing them to turn their passion for flying into a rewarding career while enjoying the benefits of teaching. Additionally, instructors can accumulate flying hours and earn money as they work towards becoming international Commercial Pilots.
               </p>
             </div>
 
-            {/* Prerequisites Block */}
+            {/* H2: Flight Instructor Training at Aerius Pilot Academy */}
+            <div className="bg-white p-10 rounded-[3rem] border border-gray-100 shadow-sm space-y-6">
+              <h2 className="text-3xl font-black uppercase tracking-tighter italic border-b-4 border-[#e21d1d] w-fit pb-2">
+                Flight Instructor Training at Aerius Pilot Academy
+              </h2>
+              <p className="text-gray-600 leading-relaxed font-medium">
+                At Aerius Pilot Academy in Delhi, aspiring aviation instructors build structured ground briefing techniques, instructional methodology, and right-seat command confidence mentored by senior naval and commercial captains.
+              </p>
+              <div className="grid sm:grid-cols-3 gap-4">
+                <img
+                  src={ficImg1}
+                  alt="Flight instructor teaching student pilots"
+                  className="w-full h-44 object-cover rounded-2xl border border-gray-100"
+                />
+                <img
+                  src={ficImg2}
+                  alt="Practical flight instructor training in an aircraft"
+                  className="w-full h-44 object-cover rounded-2xl border border-gray-100"
+                />
+                <img
+                  src={ficImg3}
+                  alt="Aspiring aviation instructor during flight training"
+                  className="w-full h-44 object-cover rounded-2xl border border-gray-100"
+                />
+              </div>
+            </div>
+
+            {/* H2: Eligibility for Flight Instructor Training */}
             <div className="bg-white p-10 rounded-[3rem] border border-gray-100 shadow-sm relative overflow-hidden">
-                <h3 className="text-2xl font-black uppercase mb-8 flex items-center gap-3">
-                  <ShieldCheck className="text-[#e21d1d]" /> Prerequisites
-                </h3>
+                <h2 className="text-2xl md:text-3xl font-black uppercase mb-8 flex items-center gap-3">
+                  <ShieldCheck className="text-[#e21d1d]" /> Eligibility for Flight Instructor Training
+                </h2>
                 <div className="grid md:grid-cols-1 gap-4 text-sm font-bold text-gray-600 uppercase tracking-tight">
                 {[
-                  "Applicant must be at least 18 years of age for issuance of Flight Instructor Course",
-                  "Applicant must hold a Class 1 Medical",
-                  "Should be able to read , write , understand and speak English"
+                  "Applicant must be at least 18 years of age for issuance of Flight Instructor Rating",
+                  "Applicant must hold a valid Commercial Pilot Licence (CPL) & Class 1 Medical",
+                  "Should be able to read, write, understand and speak English"
                 ].map((item, i) => (
                   <div key={i} className="flex gap-4 items-center p-4 bg-gray-50 rounded-2xl">
                     <CheckCircle size={20} className="text-[#1a2e6e] shrink-0" />
@@ -136,26 +195,40 @@ const FlightInstructorCourse = () => {
               </div>
             </div>
 
-            {/* Course Details Block */}
-            <div className="bg-[#1a2e6e] text-white p-10 rounded-[3rem] shadow-xl relative overflow-hidden">
+            {/* H2: What Will You Learn During the Course? & Practical Flight Instruction Training */}
+            <div className="bg-[#1a2e6e] text-white p-10 rounded-[3rem] shadow-xl relative overflow-hidden space-y-8">
                 <Users className="absolute -bottom-10 -right-10 text-white opacity-5" size={300} />
-                <h3 className="text-3xl font-black uppercase mb-6 italic text-[#e21d1d]">Course Details</h3>
-                <p className="mb-8 opacity-90 leading-relaxed font-medium">
-                 During your practical skill test, you will be evaluated on your ability to operate the aircraft from the right-hand seat and perform all maneuvers accurately and within established limits. You must also demonstrate your teaching skills both on the ground and in the air, ensuring safe aircraft operations throughout the student’s learning experience.
-                </p>
-                
-                <div className="bg-white/10 p-6 rounded-2xl border border-white/20 backdrop-blur-sm mb-8">
-                  <div className="flex items-center gap-3 mb-4">
-                    <Clock className="text-[#e21d1d]" />
-                    <h4 className="font-black uppercase tracking-widest text-sm">Practical Training Requirement</h4>
+                <div>
+                  <h2 className="text-3xl font-black uppercase mb-4 italic text-[#e21d1d]">
+                    What Will You Learn During the Course?
+                  </h2>
+                  <p className="opacity-90 leading-relaxed font-medium">
+                    Master lesson planning, pre-flight and post-flight student briefings, error analysis, instructional psychology, and aviation regulations required to mentor future commercial pilots safely.
+                  </p>
+                </div>
+
+                <div>
+                  <h2 className="text-2xl md:text-3xl font-black uppercase mb-4 italic text-white">
+                    Practical Flight Instruction Training
+                  </h2>
+                  <p className="mb-6 opacity-90 leading-relaxed font-medium">
+                   During your practical skill test, you will be evaluated on your ability to operate the aircraft from the right-hand seat and perform all maneuvers accurately and within established limits. You must also demonstrate your teaching skills both on the ground and in the air, ensuring safe aircraft operations throughout the student’s learning experience.
+                  </p>
+                  <div className="bg-white/10 p-6 rounded-2xl border border-white/20 backdrop-blur-sm">
+                    <div className="flex items-center gap-3 mb-3">
+                      <Clock className="text-[#e21d1d]" />
+                      <h4 className="font-black uppercase tracking-widest text-sm">Practical Training Requirement</h4>
+                    </div>
+                    <p className="text-sm font-medium">The practical training includes a minimum of 30 hours of flight instruction, divided into two stages.</p>
                   </div>
-                  <p className="text-sm font-medium">The practical training includes a minimum of 30 hours of flight instruction, divided into two stages.</p>
                 </div>
             </div>
 
-            {/* Program Roadmap */}
+            {/* H3: Career Opportunities After Flight Instructor Training */}
             <div className="space-y-12">
-              <h3 className="text-3xl font-black uppercase italic tracking-tighter">Program Overview</h3>
+              <h3 className="text-3xl font-black uppercase italic tracking-tighter">
+                Career Opportunities After Flight Instructor Training
+              </h3>
               <div className="space-y-10 border-l-2 border-gray-100 ml-4 pl-8 relative">
                   <div className="relative">
                      <div className="absolute -left-[41px] top-0 w-5 h-5 bg-[#e21d1d] rounded-full border-4 border-white shadow-sm" />
@@ -188,7 +261,7 @@ const FlightInstructorCourse = () => {
                      <div className="mt-3 space-y-2 text-sm text-gray-500 font-medium">
                        <p>Flight Tests in India in DGCA Approved Flying Training Institute</p>
                        <p>Compilation of documents, paperwork and submission to DGCA</p>
-                       <p className="font-black text-[#1a2e6e] uppercase tracking-widest pt-2 underline decoration-[#e21d1d]">Issue of Indian CPL by DGCA</p>
+                       <p className="font-black text-[#1a2e6e] uppercase tracking-widest pt-2 underline decoration-[#e21d1d]">Issue of Indian CPL &amp; Flight Instructor Career Progression</p>
                      </div>
                   </div>
               </div>
@@ -249,7 +322,9 @@ const FlightInstructorCourse = () => {
       {/* --- FAQ SECTION --- */}
       <section className="py-24 px-6 bg-white border-t border-gray-100">
         <div className="max-w-4xl mx-auto">
-          <h2 className="text-4xl font-black uppercase text-center mb-16 italic tracking-tighter underline underline-offset-[12px] decoration-[#e21d1d] decoration-4">Frequently Asked Questions</h2>
+          <h3 className="text-4xl font-black uppercase text-center mb-16 italic tracking-tighter underline underline-offset-[12px] decoration-[#e21d1d] decoration-4">
+            Frequently Asked Questions
+          </h3>
           <div className="space-y-4">
             {faqs.map((faq, i) => (
               <div key={i} className="border border-gray-100 rounded-2xl overflow-hidden bg-gray-50 shadow-sm">

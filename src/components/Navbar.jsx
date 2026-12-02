@@ -71,15 +71,15 @@ const Navbar = () => {
                             <img src={satiLogo} alt="Aerius Academy" className="h-8 md:h-12 w-auto object-contain" />
                         </Link>
                         <div className="md:hidden ml-3">
-                            <h1 className="text-[#203a8c] font-black uppercase leading-[1.1] text-[12px] sm:text-[14px]">
+                            <p className="text-[#203a8c] font-black uppercase leading-[1.1] text-[12px] sm:text-[14px]">
                                 Aerius <br /> Pilot Academy
-                            </h1>
+                            </p>
                         </div>
                     </div>
 
                     <div className="hidden md:flex absolute inset-0 items-center justify-center pointer-events-none">
                         <div className="text-center pointer-events-auto">
-                            <h1 className="text-[#203a8c] font-black uppercase leading-none tracking-tight text-xl lg:text-2xl">Aerius Pilot Academy</h1>
+                            <p className="text-[#203a8c] font-black uppercase leading-none tracking-tight text-xl lg:text-2xl">Aerius Pilot Academy</p>
                             <p className="text-[8px] lg:text-[10px] text-red-600 font-bold tracking-[0.3em] lg:tracking-[0.4em] uppercase mt-1">Global Center for Aviation Excellence</p>
                         </div>
                     </div>

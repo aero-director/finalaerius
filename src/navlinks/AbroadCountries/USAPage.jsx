@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
 import { Globe, CheckCircle2, Plane, X, Maximize2 } from 'lucide-react';
 import heroImg from '../../assets/usa-flight.jpg';
+import SeoHead from '../../components/SeoHead';
 
 // --- ASSET IMPORTS ---
 import usa from '../../assets/usaimg/usa.jpg'; 
@@ -19,6 +20,12 @@ const USAPage = () => {
 
   return (
     <div className="bg-[#fcfcfc] font-sans text-[#1a2e6e] antialiased">
+      <SeoHead
+        title="CPL Training in USA for Indian Students | Aerius Pilot Academy"
+        description="Pursue CPL Training in USA for Indian Students through Aerius Pilot Academy and AirLink Flight School in Florida. FAA-accredited flight training with DGCA conversion guidance."
+        keywords="CPL Training in USA for Indian Students, FAA Pilot Training USA, Commercial Pilot Training in USA, Flight School Florida, Aerius Pilot Academy"
+        canonical="https://www.aeriuspilotacademy.com/abroad/usa"
+      />
       
       {/* --- LIGHTBOX MODAL --- */}
       <AnimatePresence>

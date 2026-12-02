@@ -3,9 +3,55 @@ import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion'
 import { 
   Star, ChevronDown, CheckCircle2, Send, Navigation, ShieldCheck 
 } from 'lucide-react';
+import SeoHead from '../../components/SeoHead';
 
-// --- ASSET IMPORT ---
+// --- ASSET IMPORTS ---
 import nightImg from '../../assets/NR-INSIDE.png';
+import nightCardImg from '../../assets/NR-IMG.webp';
+import nightGalleryImg from '../../assets/gallery3.webp';
+
+const nightRatingSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Course",
+      "@id": "https://www.aeriuspilotacademy.com/night-rating/#course",
+      "name": "Night Rating Training",
+      "description": "Night flying training covering relevant aviation procedures, night flight operations and safety knowledge for pilots.",
+      "provider": {
+        "@type": "EducationalOrganization",
+        "name": "Aerius Pilot Academy",
+        "url": "https://www.aeriuspilotacademy.com/"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.aeriuspilotacademy.com/night-rating/#webpage",
+      "url": "https://www.aeriuspilotacademy.com/night-rating/",
+      "name": "Night Rating Training for Pilots",
+      "about": {
+        "@id": "https://www.aeriuspilotacademy.com/night-rating/#course"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.aeriuspilotacademy.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Night Rating",
+          "item": "https://www.aeriuspilotacademy.com/night-rating/"
+        }
+      ]
+    }
+  ]
+};
 
 const NightRating = () => {
   const headerRef = useRef(null);
@@ -58,7 +104,7 @@ const NightRating = () => {
     },
     { 
       q: "What are the eligibility requirements for obtaining a Night Rating?", 
-      a: "You must hold at least a Private Pilot LICENCE (PPL) and meet specific flight time requirements, usually including a minimum number of daytime flight hours." 
+      a: "You must hold at least a Private Pilot Licence (PPL) and meet specific flight time requirements, usually including a minimum number of daytime flight hours." 
     },
     { 
       q: "How many flight hours are required for a Night Rating?", 
@@ -76,13 +122,28 @@ const NightRating = () => {
 
   return (
     <div className="bg-[#f8f9fa] font-sans text-[#1a2e6e] antialiased">
-      
+      <SeoHead
+        title="Night Rating Training in Delhi | Aerius Pilot Academy"
+        description="Explore Night Rating Training in delhi. Develop your night flying knowledge, understand aviation procedures and enhance your pilot training experience with professional guidance."
+        keywords="Night Rating Training, Night Rating Course, Pilot Night Rating, Night Flying Training, Night Flight Training, Night Rating for Pilots, Aviation Night Training, Pilot Training Academy."
+        canonical="https://www.aeriuspilotacademy.com/night-rating-in-delhi"
+        robots="index, follow"
+        ogTitle="Night Rating Training in Delhi | Aerius Pilot Academy"
+        ogDescription="Explore Night Rating Training at Aerius Pilot Academy. Develop your night flying knowledge, understand aviation procedures and enhance your pilot training experience with professional guidance."
+        ogUrl="https://www.aeriuspilotacademy.com/night-rating/"
+        twitterTitle="Night Rating Training in Delhi | Aerius Pilot Academy"
+        twitterDescription="Explore night flying training at Aerius Pilot Academy. Learn about night flight procedures, aviation safety and pilot training opportunities."
+        schema={nightRatingSchema}
+      />
+
       {/* --- PARALLAX HERO SECTION --- */}
       <section ref={headerRef} className="relative h-[60vh] md:h-[70vh] flex items-center overflow-hidden bg-[#0a0f1e]">
-        <motion.div 
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${nightImg})`, y }}
-        >
+        <motion.div className="absolute inset-0" style={{ y }}>
+          <img
+            src={nightImg}
+            alt="Night Rating Training at Aerius Pilot Academy"
+            className="w-full h-full object-cover"
+          />
           <div className="absolute inset-0 bg-gradient-to-r from-[#0a0f1e] via-[#0a0f1e]/80 lg:via-[#0a0f1e]/60 to-transparent" />
         </motion.div>
 
@@ -92,9 +153,9 @@ const NightRating = () => {
                <div className="h-1 w-8 md:w-12 bg-[#e21d1d]" />
                <span className="text-white text-[10px] md:text-xs font-black uppercase tracking-[0.2em] md:tracking-[0.4em]">Extended Privileges</span>
             </div>
-            <h1 className="text-white text-4xl sm:text-6xl md:text-8xl font-black uppercase italic leading-[0.9] md:leading-[0.85]">
-              Night <br />
-              <span className="text-transparent" style={{ WebkitTextStroke: '1px white' }}>Rating</span>
+            <h1 className="text-white text-4xl sm:text-6xl md:text-7xl font-black uppercase italic leading-[0.9] md:leading-[0.88]">
+              Night Rating Training <br />
+              <span className="text-transparent" style={{ WebkitTextStroke: '1px white' }}>for Pilots</span>
             </h1>
           </motion.div>
         </div>
@@ -107,9 +168,11 @@ const NightRating = () => {
           {/* LEFT COLUMN: CONTENT */}
           <div className="lg:col-span-8 space-y-10 md:space-y-16">
             
-            {/* Intro Block */}
+            {/* H2: What Is a Night Rating? */}
             <div className="relative">
-              <h2 className="text-3xl md:text-4xl font-black uppercase mb-6 md:mb-8 tracking-tighter italic">Night Rating</h2>
+              <h2 className="text-3xl md:text-4xl font-black uppercase mb-6 md:mb-8 tracking-tighter italic">
+                What Is a Night Rating?
+              </h2>
               <p className="text-lg md:text-xl leading-relaxed text-[#e21d1d] font-black mb-4 md:mb-6 uppercase italic">
                 A Night Rating enables you to fly and carry passengers after dark.
               </p>
@@ -138,34 +201,50 @@ const NightRating = () => {
               </div>
             </div>
 
-            {/* Course Details Block */}
+            {/* H2: Importance of Night Flying Training */}
             <div className="bg-[#1a2e6e] text-white p-6 md:p-10 rounded-[2rem] md:rounded-[3rem] shadow-xl relative overflow-hidden">
                <Star className="absolute top-6 right-6 md:top-10 md:right-10 text-white opacity-10 animate-pulse" size={40} />
-               <h3 className="text-2xl md:text-3xl font-black uppercase mb-4 italic text-[#e21d1d]">Course Details</h3>
+               <h2 className="text-2xl md:text-3xl font-black uppercase mb-4 italic text-[#e21d1d]">
+                 Importance of Night Flying Training
+               </h2>
                <p className="mb-6 md:mb-8 opacity-90 leading-relaxed font-medium text-base md:text-lg italic">
-                A Night Rating permits you to serve as pilot-in-command of an aircraft from sunset until sunrise, offering greater flexibility in your scheduling.
+                A Night Rating permits you to serve as pilot-in-command of an aircraft from sunset until sunrise, offering greater flexibility in your scheduling and building proficiency in night navigation, instrument cross-checking, and runway lighting interpretation.
                </p>
                
                <div className="space-y-4 md:space-y-6 border-t border-white/10 pt-6 md:pt-8">
-                 <h4 className="text-lg md:text-xl font-black uppercase tracking-tight flex items-center gap-2">
+                 <h3 className="text-lg md:text-xl font-black uppercase tracking-tight flex items-center gap-2">
                    <Navigation size={20} className="text-[#e21d1d]" /> What's included?
-                 </h4>
+                 </h3>
                  
                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
                     <div className="bg-white/5 p-5 md:p-6 rounded-2xl border border-white/10">
-                      <h5 className="text-[#e21d1d] font-black text-[10px] md:text-xs mb-2 uppercase">Phase 01</h5>
+                      <h4 className="text-[#e21d1d] font-black text-[10px] md:text-xs mb-2 uppercase">Phase 01</h4>
                       <p className="text-[11px] md:text-xs font-bold uppercase leading-tight">Theoretical Knowledge Instruction</p>
                     </div>
                     <div className="bg-white/5 p-5 md:p-6 rounded-2xl border border-white/10">
-                      <h5 className="text-[#e21d1d] font-black text-[10px] md:text-xs mb-2 uppercase">Phase 02</h5>
+                      <h4 className="text-[#e21d1d] font-black text-[10px] md:text-xs mb-2 uppercase">Phase 02</h4>
                       <p className="text-[11px] md:text-xs font-bold uppercase leading-tight">4 hours of dual flight instruction at night</p>
                     </div>
                     <div className="bg-white/5 p-5 md:p-6 rounded-2xl border border-white/10">
-                      <h5 className="text-[#e21d1d] font-black text-[10px] md:text-xs mb-2 uppercase">Phase 03</h5>
+                      <h4 className="text-[#e21d1d] font-black text-[10px] md:text-xs mb-2 uppercase">Phase 03</h4>
                       <p className="text-[11px] md:text-xs font-bold uppercase leading-tight">1 hour PIC with 5 touch-and-goes</p>
                     </div>
                  </div>
                </div>
+            </div>
+
+            {/* Night Training Gallery */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <img
+                src={nightCardImg}
+                alt="night flying training in delhi"
+                className="w-full h-56 object-cover rounded-2xl border border-gray-100 shadow-sm"
+              />
+              <img
+                src={nightGalleryImg}
+                alt="night aviation training in delhi"
+                className="w-full h-56 object-cover rounded-2xl border border-gray-100 shadow-sm"
+              />
             </div>
 
             {/* Program Roadmap */}
@@ -246,7 +325,9 @@ const NightRating = () => {
       {/* --- FAQ SECTION --- */}
       <section className="py-16 md:py-24 px-4 md:px-6 bg-white border-t border-gray-100">
         <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-black uppercase text-center mb-10 md:mb-16 italic tracking-tighter">Frequently Asked Questions</h2>
+          <h3 className="text-3xl md:text-4xl font-black uppercase text-center mb-10 md:mb-16 italic tracking-tighter">
+            Frequently Asked Questions About Night Rating
+          </h3>
           <div className="space-y-4">
             {faqs.map((faq, i) => (
               <div key={i} className="border border-gray-100 rounded-xl md:rounded-2xl overflow-hidden bg-gray-50 shadow-sm">

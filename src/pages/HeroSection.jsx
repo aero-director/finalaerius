@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { Helmet } from 'react-helmet-async'; // SEO
 import { motion, AnimatePresence } from 'framer-motion';
 import { Bell, ChevronLeft, ChevronRight } from 'lucide-react';
+import SeoHead from '../components/SeoHead';
 
 import banner1 from '../assets/Website-Banner-1.webp';
 import banner2 from '../assets/Website-Banner-2.webp';
@@ -14,13 +14,43 @@ const BANNER_IMAGES = [
     { src: banner3, alt: "Pilot training facilities at Aerius Pilot Academy" },
 ];
 
+const homeSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "EducationalOrganization",
+            "@id": "https://www.aeriuspilotacademy.com/#organization",
+            "name": "Aerius Pilot Academy",
+            "url": "https://www.aeriuspilotacademy.com/",
+            "description": "Aviation training academy offering pilot training guidance and programs."
+        },
+        {
+            "@type": "WebSite",
+            "@id": "https://www.aeriuspilotacademy.com/#website",
+            "url": "https://www.aeriuspilotacademy.com/",
+            "name": "Aerius Pilot Academy",
+            "publisher": {
+                "@id": "https://www.aeriuspilotacademy.com/#organization"
+            }
+        }
+    ]
+};
+
 const HeroSection = () => {
     return (
         <div className="flex flex-col w-full bg-white">
-            {/* SEO: canonical for the home page only */}
-            <Helmet>
-                <link rel="canonical" href="https://www.aeriuspilotacademy.com/" />
-            </Helmet>
+            <SeoHead
+                title="Commercial Pilot License (CPL) Training in Delhi | India"
+                description="Start your aviation career with Aerius Pilot Academy. Explore Commercial Pilot License (CPL) Training in Delhi | India and international pilot training programs with expert guidance for aspiring pilots."
+                keywords="pilot training academy, commercial pilot license training, CPL training in India, pilot training abroad, pilot training for Indian students, DGCA CPL training, private pilot license, Aerius Pilot Academy"
+                canonical="https://www.aeriuspilotacademy.com/"
+                ogTitle="Commercial Pilot License (CPL) Training in Delhi | India"
+                ogDescription="Start your aviation career with Aerius Pilot Academy. Explore Commercial Pilot License (CPL) Training in Delhi | India and international pilot training programs with expert guidance for aspiring pilots."
+                ogUrl="https://www.aeriuspilotacademy.com/"
+                twitterTitle="Commercial Pilot Training | Aerius Pilot Academy"
+                twitterDescription="Explore CPL training and international pilot training opportunities with Aerius Pilot Academy."
+                schema={homeSchema}
+            />
 
             {/* HERO CONTAINER */}
             <main className="relative w-full aspect-[4/3] md:aspect-auto md:h-[600px] overflow-hidden bg-gray-100">

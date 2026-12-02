@@ -1,12 +1,64 @@
 import React, { useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { 
-  Plane, ShieldCheck, Clock, MapPin, Award, CheckCircle2, 
-  Euro, Coffee, Bed, School, Users, Zap, ExternalLink, Send
+  ShieldCheck, Clock, MapPin, CheckCircle2, 
+  Euro, Bed, School, Users, Zap, Send
 } from 'lucide-react';
+import SeoHead from '../../components/SeoHead';
 
-// Replace with your actual image paths
-import typeRatingHero from '../../assets/typerating1.jpeg'; 
+// --- ASSET IMPORTS ---
+import typeRatingHero from '../../assets/typerating1.jpeg';
+import trImg2 from '../../assets/gallery5.webp';
+import trImg3 from '../../assets/gallery6.webp';
+import trImg4 from '../../assets/new8.jpeg';
+import trImg5 from '../../assets/IR-IMG.webp';
+import trImg6 from '../../assets/AEE-IMG.webp';
+
+const typeRatingSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Course",
+      "@id": "https://www.aeriuspilotacademy.com/type-rating/#course",
+      "name": "Type Rating Training for Pilots",
+      "description": "Learn about aircraft-specific type rating training, cockpit familiarisation, aircraft systems and operational procedures.",
+      "provider": {
+        "@type": "EducationalOrganization",
+        "name": "Aerius Pilot Academy",
+        "url": "https://www.aeriuspilotacademy.com/"
+      },
+      "url": "https://www.aeriuspilotacademy.com/type-rating/"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.aeriuspilotacademy.com/type-rating/#webpage",
+      "url": "https://www.aeriuspilotacademy.com/type-rating/",
+      "name": "Type Rating Training for Pilots | Aerius Pilot Academy",
+      "isPartOf": {
+        "@type": "WebSite",
+        "url": "https://www.aeriuspilotacademy.com/",
+        "name": "Aerius Pilot Academy"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.aeriuspilotacademy.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Type Rating",
+          "item": "https://www.aeriuspilotacademy.com/type-rating/"
+        }
+      ]
+    }
+  ]
+};
 
 const TypeRatingPage = () => {
   const headerRef = useRef(null);
@@ -57,16 +109,39 @@ const TypeRatingPage = () => {
     { title: "Skill Test", duration: "08 Hours", desc: "Day & Night checks by Designated Pilot Examiners (DPE)." }
   ];
 
+  const galleryImages = [
+    { src: trImg2, alt: "Aircraft cockpit used for pilot type rating training" },
+    { src: trImg3, alt: "Pilot learning aircraft-specific cockpit procedures" },
+    { src: trImg4, alt: "Commercial pilot practising aircraft systems and controls" },
+    { src: trImg5, alt: "Airline pilot simulator training session" },
+    { src: trImg6, alt: "Aircraft cockpit familiarisation for type rating" },
+  ];
+
   return (
     <div className="bg-[#fcfcfc] font-sans text-[#1a2e6e] antialiased">
-      
+      <SeoHead
+        title="Type Rating Training for Pilots | Aerius Pilot Academy"
+        description="Explore Type Rating Training for Pilots at Aerius Pilot Academy. Learn about aircraft-specific training, type rating requirements and the next steps towards an airline pilot career."
+        keywords="Type Rating Training for Pilots, Type Rating Course, Aircraft Type Rating Training, Pilot Type Rating Course, Type Rating for Commercial Pilots, Airline Pilot Type Rating, Aviation Type Rating Training, Type Rating Training in India"
+        canonical="https://www.aeriuspilotacademy.com/type-rating/"
+        robots="index, follow"
+        ogTitle="Type Rating Training for Pilots | Aerius Pilot Academy"
+        ogDescription="Explore Type Rating Training for Pilots at Aerius Pilot Academy. Learn about aircraft-specific training, type rating requirements and the next steps towards an airline pilot career."
+        ogUrl="https://www.aeriuspilotacademy.com/type-rating/"
+        twitterTitle="Type Rating Training for Pilots | Aerius Pilot Academy"
+        twitterDescription="Explore aircraft-specific type rating training, cockpit familiarisation and pilot training opportunities at Aerius Pilot Academy."
+        schema={typeRatingSchema}
+      />
+
       {/* --- HERO SECTION --- */}
       <section ref={headerRef} className="relative h-[60vh] flex items-center overflow-hidden bg-[#1a2e6e]">
-        <motion.div 
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${typeRatingHero})`, y }}
-        >
-          <div className="absolute inset-0 bg-gradient-to-r from-[#1a2e6e] via-[#1a2e6e]/60 to-transparent" />
+        <motion.div className="absolute inset-0" style={{ y }}>
+          <img
+            src={typeRatingHero}
+            alt="Type Rating Training for Pilots at Aerius Pilot Academy"
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#1a2e6e] via-[#1a2e6e]/65 to-transparent" />
         </motion.div>
 
         <div className="max-w-7xl mx-auto px-6 w-full relative z-10">
@@ -76,11 +151,11 @@ const TypeRatingPage = () => {
                <span className="text-white text-xs font-black uppercase tracking-[0.4em]">Global Training Partner</span>
             </div>
             <h1 className="text-white text-4xl md:text-6xl font-black uppercase italic leading-tight">
-              Type Rating <br />
-              <span className="text-transparent" style={{ WebkitTextStroke: '1px white' }}>BAA Vietnam</span>
+              Type Rating Training <br />
+              <span className="text-transparent" style={{ WebkitTextStroke: '1px white' }}>for Pilots</span>
             </h1>
             <p className="text-white/80 mt-6 max-w-xl font-medium">
-              A Gateway to Airline Cockpits. State-of-the-art Level “D” Simulators for A320 & B737 NG/MAX in the heart of Ho Chi Minh City.
+              BAA Vietnam — A Gateway to Airline Cockpits. State-of-the-art Level “D” Simulators for A320 &amp; B737 NG/MAX in the heart of Ho Chi Minh City.
             </p>
           </motion.div>
         </div>
@@ -110,12 +185,13 @@ const TypeRatingPage = () => {
         <div className="grid lg:grid-cols-12 gap-16">
           
           <div className="lg:col-span-8 space-y-16">
-            {/* Overview */}
+            {/* H2: What Is Aircraft Type Rating */}
             <div>
-              <h2 className="text-3xl font-black uppercase mb-6 italic border-b-4 border-[#e21d1d] w-fit pb-2">The Program</h2>
+              <h2 className="text-3xl font-black uppercase mb-6 italic border-b-4 border-[#e21d1d] w-fit pb-2">
+                What Is Aircraft Type Rating
+              </h2>
               <p className="text-lg leading-relaxed text-gray-600 font-medium italic">
-                "BAA Vietnam offers an airline-style training environment tailored for real-world readiness. 
-                With a strong track record of DGCA successful ratings, it’s the ideal launchpad for Indian aviators."
+                "An aircraft Type Rating qualifies commercial pilots to operate specific commercial jet aircraft such as the Airbus A320 or Boeing 737. BAA Vietnam offers an airline-style training environment tailored for real-world readiness, with a strong track record of DGCA successful ratings for Indian aviators."
               </p>
             </div>
 
@@ -128,7 +204,7 @@ const TypeRatingPage = () => {
                   <li>• Level “D” New Generation Simulators</li>
                   <li>• 1 APT A320 + 3 Mock-up Devices</li>
                   <li>• 5 Modern Classrooms</li>
-                  <li>• 24/7 Security & Compound Access</li>
+                  <li>• 24/7 Security &amp; Compound Access</li>
                 </ul>
               </div>
               <div className="bg-gray-50 p-8 rounded-3xl border-l-4 border-[#e21d1d]">
@@ -137,8 +213,8 @@ const TypeRatingPage = () => {
                 <ul className="text-sm space-y-2 text-gray-600 font-medium">
                   <li>• Twin rooms within 5-min walk</li>
                   <li>• Gym, Pool, and Pantry access</li>
-                  <li>• Daily cleaning & towel replacement</li>
-                  <li>• Veg & Non-Veg breakfast included</li>
+                  <li>• Daily cleaning &amp; towel replacement</li>
+                  <li>• Veg &amp; Non-Veg breakfast included</li>
                 </ul>
               </div>
             </div>
@@ -166,6 +242,21 @@ const TypeRatingPage = () => {
               </div>
             </div>
 
+            {/* Cockpit & Simulator Visuals */}
+            <div>
+              <h3 className="text-2xl font-black uppercase italic mb-6">Simulator &amp; Cockpit Familiarisation</h3>
+              <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
+                {galleryImages.map((img, idx) => (
+                  <img
+                    key={idx}
+                    src={img.src}
+                    alt={img.alt}
+                    className="w-full h-44 object-cover rounded-2xl border border-gray-100 shadow-sm"
+                  />
+                ))}
+              </div>
+            </div>
+
             {/* Inclusions/Exclusions */}
             <div className="grid md:grid-cols-2 gap-8">
               <div className="border border-green-100 bg-green-50/30 p-8 rounded-3xl">
@@ -173,7 +264,7 @@ const TypeRatingPage = () => {
                   <CheckCircle2 size={20}/> Inclusions
                 </h4>
                 <ul className="text-xs space-y-3 font-bold text-gray-600 uppercase">
-                  <li>✔ CBT Account & iPad</li>
+                  <li>✔ CBT Account &amp; iPad</li>
                   <li>✔ Training Materials</li>
                   <li>✔ Airport Pickup/Sending</li>
                   <li>✔ Daily Snacks (Lounge)</li>

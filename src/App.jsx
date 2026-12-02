@@ -90,19 +90,29 @@ function App() {
 
             {/* GENERAL PAGES */}
             <Route path="/about" element={<AboutusPage />} />
+            <Route path="/about-us" element={<AboutusPage />} />
             <Route path="/courses" element={<Courses />} />
             <Route path="/nav-gallery" element={<NavGallery />} />
             <Route path="/contact" element={<ContactPage />} />
 
             {/* COURSE PAGES */}
             <Route path="/courses/groundschool-page" element={<GroundSchoolPage />} />
+            <Route path="/ground-school-in-delhi" element={<GroundSchoolPage />} />
+            <Route path="/ground-school" element={<GroundSchoolPage />} />
             <Route path="/courses/instrument-rating" element={<InstrumentRating />} />
             <Route path="/courses/private-pilot" element={<PrivatePilotLICENCE />} />
+            <Route path="/private-pilot-in-delhi" element={<PrivatePilotLICENCE />} />
+            <Route path="/private-pilot" element={<PrivatePilotLICENCE />} />
             <Route path="/courses/night-rating" element={<NightRating />} />
+            <Route path="/night-rating-in-delhi" element={<NightRating />} />
+            <Route path="/night-rating" element={<NightRating />} />
             <Route path="/courses/commercial-pilot" element={<CommercialPilotLICENCE />} />
             <Route path="/courses/flight-instructor" element={<FlightInstructorCourse />} />
+            <Route path="/Flight-Instructor-Training-Course-in-Delhi" element={<FlightInstructorCourse />} />
+            <Route path="/flight-instructor" element={<FlightInstructorCourse />} />
             <Route path="/courses/airline-prep" element={<AirlinePrepPage />} />
             <Route path="/courses/type-rating" element={<TypeRatingPage />} />
+            <Route path="/type-rating" element={<TypeRatingPage />} />
 
             {/* ABROAD HUB */}
             <Route path="/flying-training-abroad" element={<FlyingTrainingAbroad />} />

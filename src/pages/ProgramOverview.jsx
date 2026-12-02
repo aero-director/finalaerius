@@ -144,9 +144,9 @@ const ProgramOverview = () => {
                     <Plane className="text-red-600" size={16} />
                     <span className="text-[10px] md:text-[11px] font-black text-blue-900 tracking-[0.3em] md:tracking-[0.4em] uppercase">The Roadmap</span>
                 </motion.div>
-                <h1 className="text-4xl md:text-7xl font-black text-slate-900 uppercase tracking-tighter">
+                <h2 className="text-4xl md:text-7xl font-black text-slate-900 uppercase tracking-tighter">
                     Pilot <span className="text-red-600">Syllabus</span>
-                </h1>
+                </h2>
             </div>
 
             <section className="relative">
@@ -159,6 +159,7 @@ const ProgramOverview = () => {
                                 <motion.img 
                                     style={{ scale: imageScale }}
                                     src={stepsImg} 
+                                    alt="Commercial Pilot License training roadmap at Aerius Pilot Academy"
                                     className="w-full h-full object-cover" 
                                 />
                                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />

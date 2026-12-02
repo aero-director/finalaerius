@@ -140,7 +140,7 @@ const AeriousLightMarquee = () => {
               key={`a-${i}`} 
               src={src} 
               onClick={() => setSelectedImg(src)}
-              alt="Academy View" 
+              alt="Aerius Pilot Academy commercial pilot training gallery" 
               className="marquee-item w-40 md:w-72 aspect-[4/3] object-cover rounded-lg md:rounded-xl border border-blue-100 shadow-sm" 
             />
           ))}
@@ -174,7 +174,7 @@ const AeriousLightMarquee = () => {
               key={`b-${i}`} 
               src={src} 
               onClick={() => setSelectedImg(src)}
-              alt="Academy View" 
+              alt="Pilot training aircraft and cadets at Aerius Pilot Academy" 
               className="marquee-item w-40 md:w-72 aspect-[4/3] object-cover rounded-lg md:rounded-xl border border-red-100 shadow-sm" 
             />
           ))}

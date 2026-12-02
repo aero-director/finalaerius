@@ -43,10 +43,10 @@ const WhyChooseSinglePage = () => {
                                 <div className="h-[1px] flex-grow bg-blue-100" />
                             </motion.div>
                             
-                            <h1 className="text-5xl md:text-8xl font-[1000] uppercase tracking-tighter leading-[0.8] text-blue-950">
+                            <h2 className="text-5xl md:text-8xl font-[1000] uppercase tracking-tighter leading-[0.8] text-blue-950">
                                 The Aerius <br/>
                                 <span className="text-transparent" style={{ WebkitTextStroke: '1.5px #dc2626' }}>Advantage.</span>
-                            </h1>
+                            </h2>
                             
                             <p className="text-blue-900 font-bold text-base md:text-lg max-w-md leading-relaxed border-l-4 border-red-600 pl-4 md:pl-6 bg-slate-50 py-2">
                                 We combine airline-grade precision with the most efficient flight training methods in the industry.

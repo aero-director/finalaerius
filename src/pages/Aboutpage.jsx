@@ -61,9 +61,9 @@ const AboutPage = () => {
                 <div className="relative z-10 text-center px-4 md:px-6">
                     <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
                         <span className="text-red-500 font-black tracking-[0.3em] md:tracking-[0.5em] uppercase text-[9px] md:text-[10px] mb-3 md:mb-4 block drop-shadow-md">Aviation Excellence</span>
-                        <h1 className="text-4xl md:text-8xl font-[1000] text-white uppercase tracking-tighter leading-none mb-4 drop-shadow-2xl">
+                        <h2 className="text-4xl md:text-8xl font-[1000] text-white uppercase tracking-tighter leading-none mb-4 drop-shadow-2xl">
                             Aerius <span className="text-red-600">Aviators</span>
-                        </h1>
+                        </h2>
                         <p className="text-white max-w-2xl mx-auto text-[10px] md:text-sm uppercase tracking-[0.2em] md:tracking-[0.3em] font-bold drop-shadow-md opacity-90">Training the next generation of global pilots</p>
                     </motion.div>
                 </div>
